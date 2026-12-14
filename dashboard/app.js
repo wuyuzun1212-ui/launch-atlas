@@ -167,7 +167,33 @@
       '</div></header>';
   }
 
-  function methodStrip() {
+  function filtersActive() {
+    return !!(state.q || state.cat !== 'all' || state.minTvl > 0 ||
+      state.conf !== 'all' || state.seg === 'watch');
+  }
+
+  // When filters are on, the methodology block yields to a filter summary:
+  // the board view already taught the formula, so this strip answers the
+  // only new question — how the full board narrowed to this shortlist.
+  function filterSummary(shown) {
+    var cuts = [];
+    if (state.seg === 'watch') cuts.push('Watchlist');
+    if (state.cat !== 'all') cuts.push(esc(state.cat));
+    if (state.minTvl > 0) cuts.push('TVL ≥ ' + usd(state.minTvl));
+    if (state.conf !== 'all') cuts.push('Confidence ' + esc(state.conf));
+    if (state.q) cuts.push('“' + esc(state.q) + '”');
+    return '<section class="method filter-summary" aria-label="Active filters">' +
+      '<div class="fs-main"><div class="fs-kicker">Filtered view · from the full board</div>' +
+      '<div class="fs-head">' + cuts.join(' · ') + ' · <b>' + shown + ' of ' + rows.length + '</b></div>' +
+      '<p>' + shown + (shown === 1 ? ' protocol survives' : ' protocols survive') +
+      ' every cut, still ranked by implied value (TVL × peer multiple × growth × age × breadth). ' +
+      'Clear the filters to return to all ' + rows.length + '.</p></div>' +
+      '<div class="fs-funnel"><b>' + rows.length + ' → ' + shown + '</b>' +
+      '<span>full board → shortlist</span></div></section>';
+  }
+
+  function methodStrip(shown) {
+    if (state.seg !== 'live' && filtersActive()) return filterSummary(shown);
     return '<section class="method" aria-label="Methodology">' +
       '<div class="formula">Implied value = TVL × <b>peer multiple</b> × growth × age × breadth</div>' +
       '<p>Peer multiple is the median market-cap/TVL of tokenized protocols in the same category, ' +
@@ -269,7 +295,7 @@
 
   function renderBoard() {
     var list = state.seg === 'live' ? [] : filtered();
-    app.innerHTML = '<div class="wrap">' + masthead() + methodStrip() +
+    app.innerHTML = '<div class="wrap">' + masthead() + methodStrip(list.length) +
       controls(state.seg === 'live' ? DATA.live.length : list.length) +
       (state.seg === 'live' ? liveTable() : boardTable(list)) + footer() + '</div>';
     wireControls();

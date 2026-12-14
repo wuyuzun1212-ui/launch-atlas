@@ -35,6 +35,16 @@ h1 .thin{font-weight:400;font-style:italic;color:var(--teal-d)}
 .method p{margin:0;font-size:12.5px;color:#cfdccf;max-width:560px}
 .method .honest{margin-left:auto;font-size:12px;border:1px dashed #7fa393;padding:7px 10px;max-width:300px;color:#e8efe2}
 
+/* filter summary: replaces the methodology block while filters are on */
+.method.filter-summary{padding:13px 18px;gap:26px}
+.fs-kicker{letter-spacing:.22em;text-transform:uppercase;font-size:10.5px;color:#f2c879;font-weight:700}
+.fs-head{font-family:Georgia,"Times New Roman",serif;font-size:37px;line-height:1.12;font-weight:700;color:#fbf8ef;white-space:nowrap}
+.fs-head b{color:#f2c879}
+.method.filter-summary p{max-width:640px;margin-top:3px}
+.fs-funnel{margin-left:auto;text-align:right;flex-shrink:0;border-left:1px dashed #7fa393;padding-left:22px}
+.fs-funnel b{display:block;font-family:Georgia,serif;font-size:40px;line-height:1.05;color:#fbf8ef}
+.fs-funnel span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#cfdccf}
+
 /* ---------- controls ---------- */
 .controls{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;margin:13px 0 9px}
 .controls input[type=search]{width:158px}.controls select{max-width:172px}
